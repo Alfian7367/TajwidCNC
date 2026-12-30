@@ -33,6 +33,17 @@ def tokenize(text):
             tokens.append("S")
             continue
 
+        # Alif al-fariqa after waw al-jama'ah is silent. It is written in
+        # forms such as قَالُوا but is not a pronounced final consonant, so
+        # it must not become a C token for the M-C-E Aridh detector.
+        if (
+            char == "ا"
+            and i > 0
+            and units[i - 1][0] == "و"
+            and (i == len(units) - 1 or units[i + 1][0].isspace())
+        ):
+            continue
+
         if char in HAMZAH_CHARS:
             tokens.append("H")
             continue
